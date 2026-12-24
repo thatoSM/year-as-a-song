@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Your Year, as a Song</title>
+<meta name="description" content="Hear your last year on GitHub as a 90-second song.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main>
+  <section id="start">
+    <h1>Your Year, as a Song</h1>
+    <ol>
+      <li>Type a GitHub username.</li>
+      <li>Tap <b>Make my song</b> and wait a few seconds.</li>
+      <li>Turn your sound up and tap <b>Play</b>. It lasts about 90 seconds.</li>
+    </ol>
+    <form id="form">
+      <label for="name">GitHub username</label>
+      <input id="name" name="u" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false" enterkeyhint="go" required>
+      <button id="go" type="submit" class="main">Make my song</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p class="small">Public data only. No login. Nothing you type is sent anywhere except GitHub.</p>
+  </section>
+
+  <section id="ready" hidden>
+    <h2 id="who"></h2>
+    <div id="facts"></div>
+    <button id="play" type="button" class="main">&#9654; Play</button>
+    <ul class="small">
+      <li>A note is a day with commits. Silence is days without.</li>
+      <li>A new colour and sound is a new repo.</li>
+      <li>A hanging chord is a failed CI run. It lands when CI passes again.</li>
+    </ul>
+    <button id="other" type="button">Try another username</button>
+  </section>
+
+  <section id="playing" hidden>
+    <p id="date"></p>
+    <p id="event" role="status"></p>
+    <button id="stop" type="button">Stop</button>
+  </section>
+
+  <section id="end" hidden>
+    <h2>You kept going.</h2>
+    <div id="recap"></div>
+    <button id="again" type="button" class="main">&#9654; Play again</button>
+    <button id="share" type="button">Share this song</button>
+    <button id="other2" type="button">Try another username</button>
+  </section>
+</main>
+<script src="song.js"></script>
+<script src="audio.js"></script>
+<script src="github.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

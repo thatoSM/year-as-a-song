@@ -1,0 +1,6 @@
+{
+  "name": "year-as-a-song",
+  "private": true,
+  "scripts": { "test": "node --test test/unit.js && node test/e2e.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
