@@ -51,6 +51,13 @@ test('new repos bring new instruments, old ones do not', () => {
   assert.ok(s.notes.some((n) => n.voice === 1));
 });
 
+test('ten new repos get ten different instruments and one caption', () => {
+  const repos = Array.from({ length: 10 }, (_, i) => ({ name: `r${i}`, full: `me/r${i}`, created: day(50) }));
+  const s = compose(data({ commits: commits(busy), repos }));
+  assert.strictEqual(s.stats.instruments, 10);
+  assert.strictEqual(s.marks.filter((m) => m.kind === 'repo').length, 1);
+});
+
 test('thin and empty histories', () => {
   assert.strictEqual(compose(data({})), null);
   const one = compose(data({ commits: commits([3]) }));

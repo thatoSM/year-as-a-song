@@ -19,6 +19,10 @@ const VOICES = [
   { name: 'marimba', type: 'sine', dur: 0.35, gain: 0.26 },
   { name: 'organ', type: 'square', dur: 0.6, gain: 0.05, attack: 0.05, octave: -12 },
   { name: 'glass', type: 'triangle', dur: 1.4, gain: 0.09, octave: 24 },
+  { name: 'harp', type: 'triangle', dur: 0.45, gain: 0.18, octave: 12 },
+  { name: 'vibes', type: 'sine', dur: 1.1, gain: 0.18, attack: 0.04 },
+  { name: 'reed', type: 'sawtooth', dur: 0.4, gain: 0.07, attack: 0.04, octave: -12 },
+  { name: 'chime', type: 'sine', dur: 0.9, gain: 0.08, octave: 24 },
 ];
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
 
@@ -96,9 +100,11 @@ function compose(data) {
     const end = Math.max(Math.round(pos + daySteps), start + 1);
     pos += daySteps;
     spans.push({ day: dayStr(d), step: start });
-    while (nextBorn < born.length && dayNum(born[nextBorn].created) <= d) {
-      const r = born[nextBorn++];
-      marks.push({ step: start, kind: 'repo', voice: voiceOf.get(r.full), text: `New repo ${r.name}: ${VOICES[voiceOf.get(r.full)].name} joins` });
+    const joining = [];
+    while (nextBorn < born.length && dayNum(born[nextBorn].created) <= d) joining.push(born[nextBorn++]);
+    if (joining.length) {
+      const one = joining.length === 1 && `New repo ${joining[0].name}: ${VOICES[voiceOf.get(joining[0].full)].name} joins`;
+      marks.push({ step: start, kind: 'repo', text: one || `${joining.length} new repos: ${joining.map((r) => r.name).join(', ')}` });
     }
     const repos = perDay.get(d);
     if (!repos) return;          // a CI-only day: the chord speaks for it
@@ -158,6 +164,7 @@ function compose(data) {
       commits: data.commits.length,
       days: perDay.size,
       repos: born.length,
+      instruments: voices.length - 1,
       fails,
       passes: ci.filter((e) => e.kind === 'pass').length,
       longestGap: longest.days,
