@@ -15,7 +15,9 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function summary(s) {
   const lines = [`${plural(s.commits, 'public commit')} on ${plural(s.days, 'day')} since ${niceDay(s.since)}.`];
   if (s.partial) lines.push('You commit too much to read it all for free, so this is the most recent part.');
-  if (s.repos) lines.push(s.repos === 1 ? '1 new repo, with its own instrument.' : `${s.repos} new repos, each with its own instrument.`);
+  if (s.repos === 1) lines.push('1 new repo, with its own instrument.');
+  else if (s.repos > s.instruments) lines.push(`${s.repos} new repos, sharing ${s.instruments} instruments.`);
+  else if (s.repos) lines.push(`${s.repos} new repos, each with its own instrument.`);
   if (s.fails) lines.push(`${plural(s.fails, 'CI failure')}, ${s.passes} passed later.`);
   else if (s.ciMissed) lines.push('CI data could not be read, so this is commits only.');
   else if (!s.hasCi) lines.push('No CI runs found, so this is commits only.');
